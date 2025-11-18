@@ -1,0 +1,69 @@
+### To run, first type "chmod +x *" in order to give cap-ultra permission to run.
+### To encrypt your private key, type "./cap-ultra --encrypt-key [your_private_key]"
+### You can use either bs58 encoded private key or u8 array private key
+### You can add multiple wallets and the same swaps will be made on each wallet.
+
+### If using Yellowstone GRPC for copytrade:
+rpc_url = "http://fastny.vision-node.com:8899"
+grpc_url = "http://grpc.fastny.vision-node.com:80"
+grpc_token = ""
+grpc_engine = "ys"
+
+### If using ThorStreamer for copytrade:
+# rpc_url = "http://rpc-lax.thornode.io/e711fbc80050bff888e8584d9e2521ca"
+# grpc_url = "http://79.127.232.197:50051"
+# grpc_token = ""
+# grpc_engine = ""thor"
+
+### If only using Discord Scraper without copytrade
+# rpc_url = "http://rpc-lax.thornode.io/e711fbc80050bff888e8584d9e2521ca"
+# grpc_url = ""
+# grpc_token = ""
+# grpc_engine = "na"
+
+### If using Discord Scraper: (Optional - leave empty if not using Discord scraper)
+### If you don't know how to get the Discord token or channel id, Google it.
+discord_token = ""
+discord_channels = [
+  "1234567890",
+  "1234567890",
+]
+
+### Jupiter Ultra API key. Sign up with Jupiter for a free Ultra API key
+### This bot uses Jupiter Ultra for data API, quoting, and transaction delivery
+api_key = ""
+jup_url = "https://api.jup.ag/ultra"
+
+# Amount of SOL in LAMPORTS to use per swap per wallet
+amount = 800_000_000
+
+# Jitter percentage for your swap amount
+jitter = 10
+
+# Retries for transaction
+retries = 3
+
+# Allow buying same token more than once
+allow_dup = false
+
+# Copy the sells of your copywallets
+copy_sell = false
+
+# Interval in milliseconds to update the token data
+update_interval = 3000
+
+# Wallets you want to copytrade
+copywallets = [
+  "DfMxre4cKmvogbLrPigxmibVTTQDuzjdXojWzjCXXhzj",
+]
+
+# TP/SL levels. pnl is percent change. sell_percent is the percent of your current holdings you want to sell at each level.
+tpsl_levels = [
+  {pnl = -25, sell_percent = 100},
+  {pnl = 100, sell_percent = 80},
+  {pnl = 400, sell_percent = 50},
+  {pnl = 900, sell_percent = 50},
+  {pnl = 1900, sell_percent = 50},
+  {pnl = 4900, sell_percent = 50},
+  {pnl = 9900, sell_percent = 100},
+]
